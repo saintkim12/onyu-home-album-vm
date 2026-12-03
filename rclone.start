@@ -2,9 +2,10 @@ mkdir -p /mnt/immich-s3
 rclone mount immich-s3:immich /mnt/immich-s3 \
   --vfs-cache-mode=full \
   --cache-dir=/mnt/rclone-cache \
-  --vfs-cache-max-size 12G \
+  --vfs-cache-max-size 8G \
   --vfs-cache-max-age 12h \
-  --vfs-cache-poll-interval 10m \
+  --vfs-cache-poll-interval 1m \
+  --vfs-cache-min-free-space 3G \
   --dir-cache-time=6h \
   --poll-interval=15s \
   --allow-other \
