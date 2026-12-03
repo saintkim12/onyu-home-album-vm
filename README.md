@@ -8,7 +8,7 @@ Immich 사진 서버를 실행하는 VM입니다 (Docker). 스택은 Portainer�
 |---|---|
 | `immich` | Immich (server, machine-learning, redis, postgres) |
 | `watchtower` | 컨테이너 이미지 자동 갱신 |
-| `portainer-agent` | Portainer가 이 VM을 관리하는 에이전트 |
+| `portainer-agent` | Portainer가 이 VM을 관리하는 에이전트. 실행 인스턴스는 `/opt/setup` 아래에 있고 수동으로 동기화합니다. 이 compose는 참고용 사본입니다. |
 
 ## 호스트 설정
 
