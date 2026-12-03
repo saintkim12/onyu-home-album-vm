@@ -7,13 +7,13 @@ Immich 사진 서버를 실행하는 VM입니다 (Docker). 스택은 Portainer�
 | 디렉터리 | 설명 |
 |---|---|
 | `immich` | Immich (server, machine-learning, redis, postgres) |
-| `watchtower` | 컨테이너 이미지 자동 갱신 |
+| `watchtower` | 컨테이너 이미지 자동 갱신. TZ `Asia/Seoul`, 이전 이미지 정리(`WATCHTOWER_CLEANUP=true`) 켜짐 |
 | `portainer-agent` | Portainer가 이 VM을 관리하는 에이전트. 실행 인스턴스는 `/opt/setup` 아래에 있고 수동으로 동기화합니다. 이 compose는 참고용 사본입니다. |
 
 ## 호스트 설정
 
 - `init.sh`: 최초 설치. deploy 브랜치를 `/opt/setup/album-vm`에 클론합니다.
-- `rclone.start`: 호스트의 `/etc/local.d/rclone.start`로 두고 부팅 시 Immich 쪽 rclone 마운트를 VFS 캐시와 함께 올립니다. git 밖에서 관리합니다.
+- `rclone.start`: 호스트의 `/etc/local.d/rclone.start`로 두고 부팅 시 rclone 원격 `immich-s3`의 `immich` 버킷을 `/mnt/immich-s3`에 VFS 캐시와 함께 마운트합니다. 원격 endpoint는 storage 호스트 MinIO(LAN `192.168.1.15`)입니다. git 밖에서 관리합니다.
 - `restart.sh`: Docker를 재시작한 뒤 portainer-agent를 다시 띄웁니다.
 
 ## 배포
@@ -29,4 +29,4 @@ Immich 사진 서버를 실행하는 VM입니다 (Docker). 스택은 Portainer�
 - rclone 마운트: `rclone.start`의 `--log-file` 경로
 - 디스크: 루트 디스크와 rclone 캐시 여유 공간
 - Portainer 에이전트 연결 문제: `restart.sh`
-- 백업: Immich 원본 백업은 storage 호스트의 MinIO 데이터 기준입니다. [storage/BACKUP.md](../storage/BACKUP.md)
+- 백업: Immich 파일은 storage 호스트 MinIO의 `immich` 버킷 기준으로 월 1회 백업됩니다. DB는 MinIO 안의 `backups/` 덤프가 기본 복구 수단이고, `/opt/data/immich-db` raw 복사본은 매일 백업되지만 일관성이 보장되지 않습니다. [BACKUP.md](https://github.com/saintkim12/onyu-home-storage/blob/main/BACKUP.md), [RESTORE.md](https://github.com/saintkim12/onyu-home-storage/blob/main/RESTORE.md) 5절
