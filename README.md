@@ -15,6 +15,7 @@ Immich 사진 서버를 실행하는 VM입니다 (Docker). 스택은 Portainer�
 - `init.sh`: 최초 설치. deploy 브랜치를 `/opt/setup/album-vm`에 클론합니다.
 - `rclone.start`: 호스트의 `/etc/local.d/rclone.start`로 두고 부팅 시 rclone 원격 `immich-s3`의 `immich` 버킷을 `/mnt/immich-s3`에 VFS 캐시와 함께 마운트합니다. 원격 endpoint는 storage 호스트 MinIO(LAN `192.168.1.15`)입니다. git 밖에서 관리합니다.
 - `restart.sh`: Docker를 재시작한 뒤 portainer-agent를 다시 띄웁니다.
+- `/opt/setup/album-vm/immich-cleanup.sh`: 서버에는 아직 남아 있습니다. 이 스크립트의 cron 줄은 2026-12-03부터 비활성화되어 있고, 저장소에서는 삭제되었습니다.
 
 ## 배포
 
