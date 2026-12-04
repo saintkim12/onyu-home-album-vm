@@ -30,4 +30,4 @@ Immich 사진 서버를 실행하는 VM입니다 (Docker). 스택은 Portainer�
 - rclone 마운트: `rclone.start`의 `--log-file` 경로
 - 디스크: 루트 디스크와 rclone 캐시 여유 공간
 - Portainer 에이전트 연결 문제: `restart.sh`
-- 백업: Immich 파일은 storage 호스트 MinIO의 `immich` 버킷 기준으로 월 1회 백업됩니다. DB는 MinIO 안의 `backups/` 덤프가 기본 복구 수단이고, `/opt/data/immich-db` raw 복사본은 매일 백업되지만 일관성이 보장되지 않습니다. [BACKUP.md](https://github.com/saintkim12/onyu-home-storage/blob/main/BACKUP.md), [RESTORE.md](https://github.com/saintkim12/onyu-home-storage/blob/main/RESTORE.md) 5절
+- 백업: Immich 파일은 storage 호스트 MinIO의 `immich` 버킷 기준으로 월 1회 백업됩니다. DB는 MinIO 안의 `backups/` 덤프가 기본 복구 수단이고, `/opt/data/immich-db` raw 복사본은 매일 백업되지만 일관성이 보장되지 않습니다. [BACKUP.md](https://github.com/saintkim12/onyu-home-storage/blob/deploy/BACKUP.md), [RESTORE.md](https://github.com/saintkim12/onyu-home-storage/blob/deploy/RESTORE.md) 5절
